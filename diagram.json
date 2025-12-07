@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "author": "Tran Tan Tai",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -20, "left": -90, "attrs": {} },
+
+    { "type": "wokwi-dip-switch-8", "id": "dip8", "top": 20, "left": -270, "attrs": { "label": "Zones Leak (1-4)" } },
+
+    { "type": "wokwi-potentiometer", "id": "potFlow", "top": -120, "left": -260, "attrs": { "label": "Flow Sim" } },
+
+    { "type": "wokwi-relay-module", "id": "relay1", "top": -140, "left": 190, "attrs": {} },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": 40, "left": 220, "attrs": { "volume": "0.2" } },
+
+    { "type": "wokwi-led", "id": "ledNormal", "top": 140, "left": 150, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "ledDirect", "top": 140, "left": 190, "attrs": { "color": "red" } },
+    { "type": "wokwi-led", "id": "ledHidden", "top": 140, "left": 230, "attrs": { "color": "yellow" } },
+
+    { "type": "wokwi-resistor", "id": "rN", "top": 175, "left": 150, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rD", "top": 175, "left": 190, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rH", "top": 175, "left": 230, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "esp:32", "dip8:1a", "green", [] ],
+    [ "dip8:1b", "esp:GND.1", "black", [] ],
+
+    [ "esp:33", "dip8:2a", "green", [] ],
+    [ "dip8:2b", "esp:GND.1", "black", [] ],
+
+    [ "esp:25", "dip8:3a", "green", [] ],
+    [ "dip8:3b", "esp:GND.1", "black", [] ],
+
+    [ "esp:26", "dip8:4a", "green", [] ],
+    [ "dip8:4b", "esp:GND.1", "black", [] ],
+
+    [ "esp:3V3", "potFlow:VCC", "red", [] ],
+    [ "esp:GND.2", "potFlow:GND", "black", [] ],
+    [ "esp:34", "potFlow:SIG", "green", [] ],
+
+    [ "relay1:VCC", "esp:5V", "red", [] ],
+    [ "relay1:GND", "esp:GND.2", "black", [] ],
+    [ "relay1:IN", "esp:16", "green", [] ],
+
+    [ "bz1:2", "esp:17", "green", [] ],
+    [ "bz1:1", "esp:GND.1", "black", [] ],
+
+    [ "esp:2", "ledNormal:A", "green", [] ],
+    [ "ledNormal:C", "rN:1", "black", [] ],
+    [ "rN:2", "esp:GND.1", "black", [] ],
+
+    [ "esp:4", "ledDirect:A", "green", [] ],
+    [ "ledDirect:C", "rD:1", "black", [] ],
+    [ "rD:2", "esp:GND.1", "black", [] ],
+
+    [ "esp:5", "ledHidden:A", "green", [] ],
+    [ "ledHidden:C", "rH:1", "black", [] ],
+    [ "rH:2", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}

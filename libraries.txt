@@ -1,0 +1,16 @@
+# Arduino Libraries Required for Water Leak Monitor PRO v2.0
+# Install via Arduino IDE: Tools > Manage Libraries
+
+# Core Libraries (built-in ESP32)
+WiFi
+Preferences
+
+# External Libraries
+# MQTT client library
+PubSubClient
+# JSON parsing library (v6.x recommended)
+ArduinoJson
+
+# Installation Commands (PlatformIO):
+# pio lib install "knolleary/PubSubClient"
+# pio lib install "bblanchon/ArduinoJson"
